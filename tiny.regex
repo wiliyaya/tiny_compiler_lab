@@ -1,0 +1,19 @@
+# Basic single-character sets.
+character = '\0' ~ '\127'
+letter = 'a' ~ 'z' | 'A' ~ 'Z'
+digit = '0' ~ '9'
+
+# Token categories. Definition order is also the priority order.
+@keyword = 'if' | 'then' | 'else' | 'end' | 'repeat' | 'until' | 'read' | 'write'
+@id = letter (letter | digit)*
+@number = digit+
+@assign = ':='
+@relop = '<' | '>' | '='
+@addop = '+' | '-'
+@mulop = '*' | '/'
+@delimiter = ';' | ',' | '(' | ')'
+@comment = '{' (character - '}')* '}'
+@space = (' ' | '\t' | '\n' | '\r')+
+
+# The last definition is the target language's complete lexical rule.
+lexeme = keyword | id | number | assign | relop | addop | mulop | delimiter | comment | space
